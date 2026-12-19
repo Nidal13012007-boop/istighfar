@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>عداد الاستغفار</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #0f2b24;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    user-select: none;
+  }
+  h1 { font-size: 26px; margin: 0; font-weight: normal; color: #9fd8c4; }
+  #count { font-size: 80px; font-weight: bold; }
+  #btn {
+    width: 220px; height: 220px; border-radius: 50%;
+    border: none; background: #1f8f72; color: #fff;
+    font-size: 28px; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+  #btn:active { transform: scale(.95); background: #187659; }
+  #reset {
+    background: none; border: 1px solid #5a8f80; color: #9fd8c4;
+    padding: 8px 22px; border-radius: 20px; font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <h1>أستغفر الله</h1>
+  <div id="count">0</div>
+  <button id="btn">استغفر</button>
+  <button id="reset">إعادة</button>
+
+<script>
+  var count = 0;
+  try { count = parseInt(localStorage.getItem('count')) || 0; } catch (e) {}
+  var el = document.getElementById('count');
+  el.textContent = count;
+
+  function save() { try { localStorage.setItem('count', count); } catch (e) {} }
+
+  document.getElementById('btn').addEventListener('click', function () {
+    count++;
+    el.textContent = count;
+    save();
+    if (navigator.vibrate) navigator.vibrate(20);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (confirm('هل تريد إعادة العداد إلى الصفر؟')) {
+      count = 0;
+      el.textContent = 0;
+      save();
+    }
+  });
+</script>
+</body>
+</html>
